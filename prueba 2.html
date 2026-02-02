@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innova Sync Pro | Mantenimiento y Optimización de Laptops</title>
+<style>
+:root {
+  --primary: #0a2540;
+  --dark: #1f2933;
+  --light: #ffffff;
+  --gray: #6c757d;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+html, body { height:100%; overflow-x:hidden; background:#010b1c; color:var(--light); position:relative; }
+
+#particle-canvas { position: fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+
+.content { position: relative; z-index:1; }
+
+header {
+  background: linear-gradient(rgba(10,37,64,0.85), rgba(8,26,43,0.85)), url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+  background-size: cover; background-position: center;
+  color:#fff; padding:80px 20px; text-align:center;
+}
+
+header h1 { font-size:2.5rem; margin-bottom:10px; }
+header p { font-size:1.1rem; max-width:700px; margin:auto; }
+
+nav {
+  background:#ffffff22;
+  box-shadow:0 2px 10px rgba(0,0,0,0.2);
+  padding:15px 20px;
+  position:sticky;
+  top:0; z-index:10; border-radius:0 0 15px 15px;
+}
+
+nav ul { display:flex; justify-content:center; list-style:none; gap:25px; }
+nav a { text-decoration:none; color:#ffffffcc; font-weight:600; cursor:pointer; }
+nav a.active { color: #0a2540; font-weight:700; }
+nav a:hover { color: var(--primary); }
+
+section {
+  padding:60px 20px; max-width:1100px; margin:40px auto;
+  position:relative; z-index:1; color: var(--light);
+  background: #010b1c url('https://www.transparenttextures.com/patterns/circuit-dark.png') repeat;
+  border-radius:20px; overflow:hidden;
+  display:none; /* se oculta por defecto */
+}
+
+section.active { display:block; } /* se muestra la sección activa */
+
+section h2 { text-align:center; font-size:2rem; margin-bottom:40px; color: var(--light); }
+
+.services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+
+.card {
+  background:#ffffffcc; border-radius:12px; padding:30px; box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  transition:transform 0.3s ease; color:var(--dark);
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { margin-bottom:15px; color: var(--primary); }
+.card p { color: var(--gray); font-size:0.95rem; }
+
+.cta {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding:50px 20px;
+  border-radius:20px;
+}
+.cta h2 { color:#fff; margin-bottom:15px; }
+.cta a { display:inline-block; margin-top:20px; padding:14px 30px; background:#ffffff; color: var(--primary); text-decoration:none; font-weight:bold; border-radius:30px; }
+.cta a:hover { background:#e9ecef; }
+
+footer {
+  background:#111827;
+  color:#d1d5db;
+  text-align:center;
+  padding:30px 20px;
+  margin-top:60px;
+  font-size:0.9rem;
+}
+footer span { color:#ffffff; font-weight:600; }
+
+form input, form select, form textarea {
+  width:100%; padding:12px; margin-bottom:15px; border-radius:8px; border:none; font-size:1rem;
+}
+form button { width:100%; padding:14px; background:#ffffff; color:var(--primary); font-weight:bold; border:none; border-radius:30px; cursor:pointer; }
+form button:hover { background:#e9ecef; }
+
+.mision {
+  background: linear-gradient(rgba(10,37,64,0.95), rgba(10,37,64,0.95)), url('https://images.unsplash.com/photo-1581091012184-58c7aa7d5f35?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
+  background-size: cover;
+  border-radius:20px; padding:60px 20px; text-align:center; color:#ffffff;
+}
+.mision h2 { margin-bottom:20px; }
+.mision p { max-width:800px; margin:auto; font-size:1.1rem; line-height:1.7; }
+
+#whatsapp-float {
+  position:fixed; right:20px; bottom:30px; width:60px; height:60px; z-index:9999;
+  cursor:pointer; transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+#whatsapp-float img { width:100%; height:100%; }
+#whatsapp-float:hover { transform:scale(1.1); box-shadow:0 4px 15px rgba(0,255,150,0.5); }
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<div class="content">
+
+<header>
+  <h1>Innova Sync Pro</h1>
+  <p>Especialistas en mantenimiento, optimización y mejora de rendimiento de laptops. Hacemos que tu equipo trabaje rápido, seguro y como nuevo.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a onclick="showSection('inicio')" class="active">Inicio</a></li>
+    <li><a onclick="showSection('servicios')">Servicios</a></li>
+    <li><a onclick="showSection('beneficios')">Beneficios</a></li>
+    <li><a onclick="showSection('mision')">Nuestra Misión</a></li>
+    <li><a onclick="showSection('contacto')">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- SECCIÓN INICIO -->
+<section id="inicio" class="active">
+  <div style="text-align:center; padding:80px 20px;">
+    <h2 style="font-size:3rem; margin-bottom:20px;">Bienvenido a Innova Sync Pro</h2>
+    <p style="max-width:800px; margin:auto; font-size:1.2rem; line-height:1.6;">
+      Con más de 7 años de experiencia en mantenimiento, reparación y optimización de laptops, garantizamos que tu equipo funcione rápido, seguro y sin problemas. Ofrecemos servicios profesionales de limpieza interna, cambio a SSD, ampliación de RAM, optimización de software y soporte técnico confiable para hogares y empresas en todo Panamá.
+    </p>
+    <div style="margin-top:40px;">
+      <a href="#contacto" onclick="showSection('contacto')" style="padding:16px 40px; background:#ffffff; color:#0a2540; border-radius:30px; font-weight:bold; text-decoration:none;">Solicita tu diagnóstico</a>
+    </div>
+
+    <div style="margin-top:60px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap;">
+      <div style="background:#ffffff33; padding:20px; border-radius:15px; min-width:200px;">
+        <h3>Mantenimiento Preventivo</h3>
+        <p>Limpieza interna y revisión general para evitar fallas y sobrecalentamiento.</p>
+      </div>
+      <div style="background:#ffffff33; padding:20px; border-radius:15px; min-width:200px;">
+        <h3>Optimización y SSD</h3>
+        <p>Mejora el rendimiento de tu equipo con ajustes y actualización a SSD.</p>
+      </div>
+      <div style="background:#ffffff33; padding:20px; border-radius:15px; min-width:200px;">
+        <h3>Soporte Técnico</h3>
+        <p>Asistencia personalizada para resolver cualquier problema en tu laptop.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:60px; color:#ffffffcc; font-size:1rem;">
+      <p>📞 WhatsApp: 61617415 &nbsp;&nbsp;|&nbsp;&nbsp; ✉️ Email: soporte.innovapty@gmail.com &nbsp;&nbsp;|&nbsp;&nbsp; 🌎 Panamá</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN SERVICIOS -->
+<section id="servicios">
+  <h2>Nuestros Servicios</h2>
+  <div class="services">
+    <div class="card"><h3>Mantenimiento Preventivo</h3><p>Limpieza interna, cambio de pasta térmica y revisión general para evitar fallas y sobrecalentamiento.</p></div>
+    <div class="card"><h3>Optimización de Rendimiento</h3><p>Aceleramos tu laptop eliminando procesos innecesarios y configurando el sistema para un mejor desempeño.</p></div>
+    <div class="card"><h3>Actualización a SSD</h3><p>Cambio de disco duro a SSD para multiplicar la velocidad de encendido y carga de programas.</p></div>
+    <div class="card"><h3>Ampliación de Memoria RAM</h3><p>Instalación y configuración de memoria RAM para un trabajo más fluido y sin bloqueos.</p></div>
+    <div class="card"><h3>Reparación de Software</h3><p>Solución de errores, formateo, instalación de Windows, Office y programas esenciales.</p></div>
+    <div class="card"><h3>Soporte Técnico</h3><p>Asistencia técnica para hogares y pequeñas empresas, presencial o remota.</p></div>
+  </div>
+</section>
+
+<!-- SECCIÓN BENEFICIOS -->
+<section id="beneficios">
+  <h2>¿Por qué elegirnos?</h2>
+  <div class="services">
+    <div class="card"><h3>Servicio Profesional</h3><p>Experiencia en soporte técnico y mantenimiento especializado de laptops.</p></div>
+    <div class="card"><h3>Atención Personalizada</h3><p>Cada equipo es evaluado de forma individual según las necesidades del cliente.</p></div>
+    <div class="card"><h3>Transparencia y Confianza</h3><p>Diagnóstico claro, precios justos y sin costos ocultos.</p></div>
+  </div>
+</section>
+
+<!-- SECCIÓN MISIÓN -->
+<section id="mision" class="mision">
+  <h2>Nuestra Misión y Experiencia</h2>
+  <p>Con más de <strong>7 años de experiencia</strong> en mantenimiento y optimización de laptops, nuestro objetivo es brindar un servicio profesional, confiable y personalizado. Nos esforzamos para que cada equipo funcione de manera óptima, asegurando que nuestros clientes tengan un rendimiento superior y seguridad en su tecnología.</p>
+</section>
+
+<!-- SECCIÓN CONTACTO -->
+<section id="contacto">
+  <div class="cta">
+    <h2>Solicita tu Diagnóstico</h2>
+    <p>Cuéntanos qué problema presenta tu laptop y te contactaremos de inmediato.</p>
+    <form onsubmit="enviarWhatsApp(); return false;" style="max-width:600px;margin:30px auto;text-align:left;">
+      <label>Nombre</label><br><input type="text" id="nombre" required />
+      <label>Tipo de equipo</label><br><input type="text" id="equipo" placeholder="Laptop, marca y modelo" required />
+      <label>Servicio requerido</label><br>
+      <select id="servicio" required>
+        <option value="">Seleccione un servicio</option>
+        <option>Mantenimiento preventivo</option>
+        <option>Optimización de rendimiento</option>
+        <option>Cambio a SSD</option>
+        <option>Ampliación de RAM</option>
+        <option>Reparación de software</option>
+        <option>Diagnóstico general</option>
+      </select>
+      <label>Detalle del problema</label><br>
+      <textarea id="detalle" rows="4" required></textarea>
+      <button type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:5px;">Brindamos servicios desde 2019 en todo Panamá</p>
+  <p>© 2026 <span>Innova Sync Pro</span> | Mantenimiento y Optimización de Laptops en Panamá</p>
+</footer>
+
+</div>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/50761617415" target="_blank" id="whatsapp-float">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+<script>
+// Mostrar secciones simulando páginas
+function showSection(id){
+  const sections = document.querySelectorAll('section');
+  sections.forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  const links = document.querySelectorAll('nav a');
+  links.forEach(link => link.classList.remove('active'));
+  document.querySelector(`nav a[onclick="showSection('${id}')"]`).classList.add('active');
+}
+
+// WhatsApp
+function enviarWhatsApp() {
+  const nombre = document.getElementById('nombre').value;
+  const equipo = document.getElementById('equipo').value;
+  const servicio = document.getElementById('servicio').value;
+  const detalle = document.getElementById('detalle').value;
+  const mensaje = `Hola, soy ${nombre}. Tengo un ${equipo}.\nServicio requerido: ${servicio}.\nDetalle: ${detalle}`;
+  window.open(`https://wa.me/50761617415?text=${encodeURIComponent(mensaje)}`, '_blank');
+}
+
+// Partículas con líneas
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', ()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight;});
+
+class Particle{
+  constructor(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.size=Math.random()*2+1;
+    this.speedX=Math.random()*0.5-0.25;
+    this.speedY=Math.random()*0.5-0.25;
+    this.color='rgba(0,255,255,0.5)';
+  }
+  update(){
+    this.x+=this.speedX;
+    this.y+=this.speedY;
+    if(this.x>canvas.width) this.x=0;
+    if(this.x<0) this.x=canvas.width;
+    if(this.y>canvas.height) this.y=0;
+    if(this.y<0) this.y=canvas.height;
+  }
+  draw(){ ctx.fillStyle=this.color; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill();}
+}
+
+const particlesArray=[];
+const numParticles=120;
+function initParticles(){ for(let i=0;i<numParticles;i++){particlesArray.push(new Particle());} }
+
+function connectParticles(){
+  for(let a=0;a<particlesArray.length;a++){
+    for(let b=a;b<particlesArray.length;b++){
+      const dx=particlesArray[a].x-particlesArray[b].x;
+      const dy=particlesArray[a].y-particlesArray[b].y;
+      const distance=Math.sqrt(dx*dx+dy*dy);
+      if(distance<100){
+        ctx.strokeStyle='rgba(0,255,255,0.1)';
+        ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.moveTo(particlesArray[a].x,particlesArray[a].y);
+        ctx.lineTo(particlesArray[b].x,particlesArray[b].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particlesArray.forEach(p=>{p.update(); p.draw();});
+  connectParticles();
+  requestAnimationFrame(animateParticles);
+}
+
+initParticles();
+animateParticles();
+</script>
+
+</body>
+</html>
+
